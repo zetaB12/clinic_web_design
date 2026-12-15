@@ -104,3 +104,37 @@ export function faceBrightness(canvas: HTMLCanvasElement, landmarks: Point[]): n
     sum += 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
   return sum / (data.length / 4);
 }
+
+export type GuideHint = "no-face" | "many-faces" | "far" | "close" | "off-center" | "turned" | "ok";
+
+/** Óvalo guía de la cámara, en píxeles del video. */
+export function guideOval(width: number, height: number) {
+  const w = Math.min(width * 0.65, height * 0.56);
+  return { cx: width / 2, cy: height / 2, rx: w / 2, ry: w / 1.5 };
+}
+
+/** Indica cómo colocarse para que el rostro llene el óvalo. */
+export function guideHint(
+  faces: Point[][],
+  matrix: ArrayLike<number> | undefined,
+  width: number,
+  height: number,
+  t: QualityThresholds,
+): GuideHint {
+  if (faces.length === 0) return "no-face";
+  if (faces.length > 1) return "many-faces";
+  const oval = guideOval(width, height);
+  const box = faceBox(faces[0]);
+  const faceWidth = (box.maxX - box.minX) * width;
+  if (faceWidth < oval.rx * 2 * 0.75) return "far";
+  if (faceWidth > oval.rx * 2 * 1.15) return "close";
+  const dx = ((box.minX + box.maxX) / 2) * width - oval.cx;
+  const dy = ((box.minY + box.maxY) / 2) * height - oval.cy;
+  if (Math.hypot(dx, dy) > oval.rx * 0.35) return "off-center";
+  if (matrix) {
+    const a = headAngles(matrix);
+    if (Math.abs(a.yaw) > t.maxYaw || Math.abs(a.pitch) > t.maxPitch || Math.abs(a.roll) > t.maxRoll)
+      return "turned";
+  }
+  return "ok";
+}

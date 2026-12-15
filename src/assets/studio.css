@@ -25,9 +25,16 @@ p.st-alert { padding-left: 0; }
 .studio .btn.outline { background: transparent; border-color: var(--taupe); color: var(--taupe); }
 .studio .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
-.st-video { border-radius: 12px; overflow: hidden; background: var(--sand); }
+/* La caja toma la proporción del video para que el óvalo coincida con lo que se captura. */
+.st-video { --ar: 1.333; position: relative; width: min(100%, 60vh * var(--ar)); aspect-ratio: var(--ar); margin: 0 auto; border-radius: 12px; overflow: hidden; background: var(--sand); }
+.st-video[hidden] { display: none; }
 /* Vista previa en espejo, como la espera quien se mira. */
-.st-video video { display: block; width: 100%; max-height: 60vh; object-fit: contain; transform: scaleX(-1); }
+.st-video video { display: block; width: 100%; height: 100%; object-fit: contain; transform: scaleX(-1); }
+.st-guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.st-guide-shade { fill: rgba(42, 36, 32, 0.5); }
+.st-guide-line { fill: none; stroke: var(--bone); stroke-width: 2; stroke-dasharray: 8 8; vector-effect: non-scaling-stroke; transition: stroke 200ms ease; }
+.st-guide.is-ok .st-guide-line { stroke: var(--champagne); stroke-width: 5; stroke-dasharray: none; }
+.st-card .st-hint { text-align: center; font-weight: 600; color: var(--espresso); }
 
 .st-spinner { width: 40px; height: 40px; align-self: center; border: 3px solid var(--sand); border-top-color: var(--taupe); border-radius: 50%; animation: st-spin 900ms linear infinite; }
 @keyframes st-spin { to { transform: rotate(360deg); } }

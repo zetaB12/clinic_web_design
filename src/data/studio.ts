@@ -1,7 +1,7 @@
 // Textos y límites de REJUVENA AI Studio. Los textos de consentimiento y avisos
 // deben revisarse con un profesional legal peruano antes del lanzamiento.
 import type { FileErrorCode } from "../lib/studio/imageInput";
-import type { QualityIssue, QualityThresholds } from "../lib/studio/photoQuality";
+import type { GuideHint, QualityIssue, QualityThresholds } from "../lib/studio/photoQuality";
 
 export const FILE_LIMITS = {
   maxBytes: 15 * 1024 * 1024,
@@ -29,6 +29,17 @@ export const ISSUE_TEXT: Record<QualityIssue, string> = {
   turned: "Mira de frente a la cámara, sin girar ni inclinar la cabeza.",
   dark: "La foto está muy oscura. Busca una luz pareja frente a ti.",
   bright: "La foto tiene demasiada luz. Evita el sol directo o el flash.",
+};
+
+/** Avisos en vivo mientras la persona se coloca frente a la cámara. */
+export const GUIDE_TEXT: Record<GuideHint, string> = {
+  "no-face": "Coloca tu rostro dentro del óvalo.",
+  "many-faces": "Solo debe aparecer una persona.",
+  far: "Acércate un poco.",
+  close: "Aléjate un poco.",
+  "off-center": "Centra tu rostro en el óvalo.",
+  turned: "Mira de frente, sin inclinar la cabeza.",
+  ok: "Perfecto. Toma la foto.",
 };
 
 export const FILE_ERROR_TEXT: Record<FileErrorCode, string> = {

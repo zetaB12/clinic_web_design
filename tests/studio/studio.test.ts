@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { detectFormat, loadPhoto, PhotoError } from "../../src/lib/studio/imageInput.ts";
-import { checkQuality, headAngles, type QualityThresholds } from "../../src/lib/studio/photoQuality.ts";
+import { checkQuality, guideHint, headAngles, type QualityThresholds } from "../../src/lib/studio/photoQuality.ts";
 import { REGION_OPTIONS } from "../../src/lib/studio/regions.ts";
 
 const bytes = (text: string) => Uint8Array.from(text, (c) => c.charCodeAt(0));
@@ -55,6 +55,21 @@ test("explica por qué no sirve una foto", () => {
   assert.deepEqual(checkQuality({ ...good, matrix: yawMatrix(35) }, limits), ["turned"]);
   assert.deepEqual(checkQuality({ ...good, brightness: 30 }, limits), ["dark"]);
   assert.deepEqual(checkQuality({ ...good, brightness: 240 }, limits), ["bright"]);
+});
+
+test("guía la posición frente a la cámara", () => {
+  // Video 640x480: el óvalo mide unos 269 px de ancho.
+  const at = (width: number, cx = 0.5) => [[
+    { x: cx - width / 1280, y: 0.2 },
+    { x: cx + width / 1280, y: 0.8 },
+  ]];
+  const hint = (faces: ReturnType<typeof at>, matrix?: number[]) => guideHint(faces, matrix, 640, 480, limits);
+  assert.equal(hint([]), "no-face");
+  assert.equal(hint(at(120)), "far");
+  assert.equal(hint(at(360)), "close");
+  assert.equal(hint(at(260, 0.7)), "off-center");
+  assert.equal(hint(at(260), yawMatrix(35)), "turned");
+  assert.equal(hint(at(260), yawMatrix(0)), "ok");
 });
 
 test("calcula el giro de la cabeza", () => {
