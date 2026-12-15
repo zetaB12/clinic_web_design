@@ -1,9 +1,26 @@
 {
   "name": "clinic_web_design",
   "compatibility_date": "2026-12-14",
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // Las rutas de React (/studio, /tratamientos/...) deben servir index.html.
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+    // Solo la API pasa primero por el Worker.
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "LIMITER", "class_name": "Limiter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Limiter"] }],
+  // Ajustables por clínica. Las claves van como secretos, no aquí.
+  "vars": {
+    "OPENAI_MODEL": "gpt-image-2.6-sunburst",
+    "OPENAI_QUALITY": "medium",
+    "LIMIT_SESSION": "3",
+    "LIMIT_IP_DAY": "5",
+    "LIMIT_GLOBAL_DAY": "50"
+  },
+  "observability": { "enabled": true }
 }

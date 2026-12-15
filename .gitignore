@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Claves locales y caché de Cloudflare
+.dev.vars
+.wrangler
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

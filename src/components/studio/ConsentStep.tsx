@@ -9,9 +9,10 @@ export default function ConsentStep({ onAccept }: { onAccept: () => void }) {
     <div className="st-card">
       <h2 tabIndex={-1}>Antes de empezar</h2>
       <p>
-        Vas a usar una foto de tu rostro, que es un dato personal. La analizamos
-        en tu propio dispositivo para ubicar las zonas faciales: en esta etapa no
-        la enviamos a ningún servidor ni la guardamos.
+        Vas a usar una foto de tu rostro, que es un dato personal. Para ubicar las
+        zonas faciales la analizamos en tu propio dispositivo. Solo si después
+        pides una simulación, y con un permiso aparte, se enviará un recorte a un
+        proveedor externo. REJUVENA no la guarda.
       </p>
       <p>
         No es un diagnóstico médico ni reemplaza la valoración con un profesional.

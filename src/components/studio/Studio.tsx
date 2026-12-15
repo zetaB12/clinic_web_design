@@ -4,8 +4,13 @@ import PhotoSource from "./PhotoSource";
 import CameraCapture from "./CameraCapture";
 import FaceCanvas from "./FaceCanvas";
 import RegionSelector from "./RegionSelector";
+import SimulationConsent from "./SimulationConsent";
+import SimulationProgress from "./SimulationProgress";
+import SimulationResult from "./SimulationResult";
 import { useSeo } from "../../hooks/useSeo";
-import { FILE_ERROR_TEXT, FILE_LIMITS, ISSUE_TEXT, MODEL_ERROR_TEXT, QUALITY } from "../../data/studio";
+import { FILE_ERROR_TEXT, FILE_LIMITS, ISSUE_TEXT, MODEL_ERROR_TEXT, QUALITY, SIM_ERROR_TEXT } from "../../data/studio";
+import { getConfig, SimError, type StudioConfig } from "../../lib/studio/api";
+import { simulate, type Simulation } from "../../lib/studio/simulate";
 import { loadFaceLandmarker, releaseFaceLandmarker } from "../../lib/studio/faceLandmarker";
 import { loadPhoto, PhotoError, type Photo } from "../../lib/studio/imageInput";
 import { checkQuality, faceBrightness, type Point } from "../../lib/studio/photoQuality";
@@ -13,13 +18,18 @@ import type { RegionId } from "../../lib/studio/regions";
 import { SITE_NAME } from "../../data/site";
 import "../../assets/studio.css";
 
+type Face = { photo: HTMLCanvasElement; landmarks: Point[] };
+
 type Step =
   | { name: "consent" }
   | { name: "source" }
   | { name: "camera" }
   | { name: "working" }
   | { name: "problem"; messages: string[] }
-  | { name: "regions"; photo: HTMLCanvasElement; landmarks: Point[] };
+  | { name: "regions"; face: Face }
+  | { name: "permission"; face: Face; error?: string }
+  | { name: "simulating"; face: Face }
+  | { name: "result"; face: Face; simulation: Simulation };
 
 export default function Studio() {
   const [step, setStep] = useState<Step>({ name: "consent" });
@@ -27,6 +37,9 @@ export default function Studio() {
   const [showPoints, setShowPoints] = useState(false);
   const [slow, setSlow] = useState(false);
   const root = useRef<HTMLElement>(null);
+  const [config, setConfig] = useState<StudioConfig>({ enabled: false });
+  const [accessCode, setAccessCode] = useState("");
+  const request = useRef<AbortController>(null);
   // Descarta resultados de un análisis anterior o de una página ya cerrada.
   const run = useRef(0);
 
@@ -40,10 +53,15 @@ export default function Studio() {
   useEffect(
     () => () => {
       run.current++;
+      request.current?.abort();
       releaseFaceLandmarker();
     },
     [],
   );
+
+  useEffect(() => {
+    void getConfig().then(setConfig);
+  }, []);
 
   // Al cambiar de paso, el foco pasa a su título (lectores de pantalla y teclado).
   useEffect(() => {
@@ -93,14 +111,40 @@ export default function Studio() {
       );
       if (issues.length) return fail(...issues.map((i) => ISSUE_TEXT[i]));
       setSelected([]);
-      setStep({ name: "regions", photo: photo.canvas, landmarks: faceLandmarks[0] });
+      setStep({ name: "regions", face: { photo: photo.canvas, landmarks: faceLandmarks[0] } });
     } catch {
       fail(MODEL_ERROR_TEXT);
     }
   };
 
+  const createSimulation = async (face: Face, turnstile: string) => {
+    const id = ++run.current;
+    request.current = new AbortController();
+    setStep({ name: "simulating", face });
+    try {
+      const simulation = await simulate({
+        ...face,
+        regions: selected,
+        accessCode,
+        turnstile,
+        signal: request.current.signal,
+      });
+      if (id === run.current) setStep({ name: "result", face, simulation });
+    } catch (e) {
+      const code = e instanceof SimError ? e.code : "provider";
+      if (id === run.current) setStep({ name: "permission", face, error: SIM_ERROR_TEXT[code] });
+    }
+  };
+
+  const toRegions = (face: Face) => {
+    run.current++;
+    request.current?.abort();
+    setStep({ name: "regions", face });
+  };
+
   const restart = () => {
     run.current++;
+    request.current?.abort();
     setStep({ name: "source" });
   };
 
@@ -162,8 +206,8 @@ export default function Studio() {
           <h2 tabIndex={-1}>Elige tus zonas</h2>
           <div className="st-result">
             <FaceCanvas
-              photo={step.photo}
-              landmarks={step.landmarks}
+              photo={step.face.photo}
+              landmarks={step.face.landmarks}
               selected={selected}
               showPoints={showPoints}
             />
@@ -177,13 +221,53 @@ export default function Studio() {
                 Las zonas son aproximadas y solo sirven de guía. No es un análisis
                 de tu piel ni un diagnóstico.
               </p>
-              <p className="st-note">La simulación ilustrativa estará disponible próximamente.</p>
+              {config.enabled ? (
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={!selected.length}
+                  onClick={() => setStep({ name: "permission", face: step.face })}
+                >
+                  Ver simulación
+                </button>
+              ) : (
+                <p className="st-note">La simulación ilustrativa no está disponible por ahora.</p>
+              )}
               <button type="button" className="btn outline" onClick={restart}>
                 Usar otra foto
               </button>
             </div>
           </div>
         </div>
+      )}
+      {step.name === "permission" && (
+        <SimulationConsent
+          siteKey={config.turnstileSiteKey!}
+          accessCode={accessCode}
+          error={step.error}
+          onAccessCode={setAccessCode}
+          onAccept={(turnstile) => void createSimulation(step.face, turnstile)}
+          onCancel={() => toRegions(step.face)}
+        />
+      )}
+
+      {step.name === "simulating" && (
+        <div className="st-card" role="status">
+          <h2 tabIndex={-1}>Creando tu simulación…</h2>
+          <SimulationProgress />
+          <p>Puede tardar hasta dos minutos. No cierres esta página.</p>
+          <button type="button" className="btn outline" onClick={() => toRegions(step.face)}>
+            Cancelar
+          </button>
+        </div>
+      )}
+
+      {step.name === "result" && (
+        <SimulationResult
+          simulation={step.simulation}
+          onAdjust={() => toRegions(step.face)}
+          onRestart={restart}
+        />
       )}
     </main>
   );

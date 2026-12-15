@@ -1,5 +1,6 @@
 // Textos y límites de REJUVENA AI Studio. Los textos de consentimiento y avisos
 // deben revisarse con un profesional legal peruano antes del lanzamiento.
+import type { SimulationError } from "../lib/studio/api";
 import type { FileErrorCode } from "../lib/studio/imageInput";
 import type { GuideHint, QualityIssue, QualityThresholds } from "../lib/studio/photoQuality";
 
@@ -60,3 +61,23 @@ export const CAMERA_ERROR_TEXT = {
 
 export const MODEL_ERROR_TEXT =
   "No pudimos cargar el analizador facial. Revisa tu conexión e inténtalo de nuevo.";
+
+export const SIM_ERROR_TEXT: Record<SimulationError, string> = {
+  "not-configured": "La simulación no está disponible por ahora.",
+  "not-found": "La simulación no está disponible por ahora.",
+  "bad-request": "No pudimos preparar tu foto. Prueba con otra.",
+  consent: "Necesitamos tu autorización para continuar.",
+  "access-code": "El código de acceso no es correcto.",
+  blocked: "Demasiados intentos con un código incorrecto. Vuelve a intentarlo mañana.",
+  "human-check": "No pudimos verificar que seas una persona. Inténtalo de nuevo.",
+  "limit-busy": "Ya hay una simulación en proceso. Espera un momento.",
+  "limit-session": "Llegaste al máximo de simulaciones de esta visita.",
+  "limit-ip": "Llegaste al máximo de simulaciones por hoy.",
+  "limit-global": "Se alcanzó el cupo de simulaciones de hoy. Vuelve mañana.",
+  rejected: "El sistema no pudo procesar esta foto. Prueba con otra.",
+  "provider-busy": "El servicio está muy solicitado. Inténtalo en unos minutos.",
+  provider: "No pudimos crear la simulación. Inténtalo de nuevo.",
+  timeout: "La simulación tardó demasiado. Inténtalo de nuevo.",
+  network: "Se perdió la conexión. Revisa tu internet e inténtalo de nuevo.",
+  misaligned: "La simulación no quedó bien alineada con tu foto. Inténtalo de nuevo.",
+};

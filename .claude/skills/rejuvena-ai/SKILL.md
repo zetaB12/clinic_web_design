@@ -28,8 +28,8 @@ Visitors should be able to:
 
 ## 3. Current Status
 
-- Current phase: Phase 1.
-- Status: not started.
+- Current phase: Phase 2.
+- Status: not started. Phase 1 validated by the user on 2026-12-14 (tested on a phone).
 - Update this section only after the user validates a phase.
 
 ## 4. Development Principles

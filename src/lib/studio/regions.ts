@@ -12,9 +12,10 @@ const FACE_OVAL = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 39
 // Borde superior del óvalo y, de vuelta, el borde superior de las cejas.
 const FOREHEAD = [54, 103, 67, 109, 10, 338, 297, 332, 284, 300, 293, 334, 296, 336, 9, 107, 66, 105, 63, 70];
 
-// Ojo y ojera (aproximada): del pliegue del párpado superior al arco bajo el ojo.
-const RIGHT_EYE_AREA = [130, 247, 30, 29, 27, 28, 56, 190, 243, 244, 233, 232, 231, 230, 229, 228, 31];
-const LEFT_EYE_AREA = [359, 467, 260, 259, 257, 258, 286, 414, 463, 464, 453, 452, 451, 450, 449, 448, 261];
+// Ojera (aproximada): banda bajo el ojo, del borde del párpado inferior al arco de abajo.
+// No incluye el párpado superior ni el ojo abierto.
+const RIGHT_UNDER_EYE = [33, 7, 163, 144, 145, 153, 154, 155, 133, 244, 233, 232, 231, 230, 229, 228, 31];
+const LEFT_UNDER_EYE = [263, 249, 390, 373, 374, 380, 381, 382, 362, 464, 453, 452, 451, 450, 449, 448, 261];
 
 // Contorno del ojo abierto (se excluye de "Piel").
 const RIGHT_EYE = [33, 7, 163, 144, 145, 153, 154, 155, 133, 173, 157, 158, 159, 160, 161, 246];
@@ -37,7 +38,7 @@ const JAWLINE = [132, 58, 172, 136, 150, 149, 176, 148, 152, 377, 400, 378, 379,
 
 export const REGION_OPTIONS = [
   { id: "frente", label: "Frente", polygons: [FOREHEAD], holes: [] },
-  { id: "ojos", label: "Ojos y ojeras", polygons: [RIGHT_EYE_AREA, LEFT_EYE_AREA], holes: [] },
+  { id: "ojeras", label: "Ojeras", polygons: [RIGHT_UNDER_EYE, LEFT_UNDER_EYE], holes: [] },
   { id: "nariz", label: "Nariz", polygons: [NOSE], holes: [] },
   { id: "labios", label: "Labios", polygons: [UPPER_LIP, LOWER_LIP], holes: [] },
   { id: "mejillas", label: "Mejillas", polygons: [RIGHT_CHEEK, LEFT_CHEEK], holes: [] },

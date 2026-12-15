@@ -79,7 +79,7 @@ test("calcula el giro de la cabeza", () => {
 test("cada zona usa índices válidos y sin repetir", () => {
   assert.deepEqual(
     REGION_OPTIONS.map((r) => r.label),
-    ["Frente", "Ojos y ojeras", "Nariz", "Labios", "Mejillas", "Mandíbula", "Piel"],
+    ["Frente", "Ojeras", "Nariz", "Labios", "Mejillas", "Mandíbula", "Piel"],
   );
   for (const region of REGION_OPTIONS) {
     for (const polygon of [...region.polygons, ...region.holes]) {

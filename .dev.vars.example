@@ -1,0 +1,6 @@
+# Copia este archivo como .dev.vars (no se sube a Git) y completa los valores.
+OPENAI_API_KEY=
+STUDIO_ACCESS_CODE=
+# Claves de prueba oficiales de Turnstile: siempre aprueban. Solo para local.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA

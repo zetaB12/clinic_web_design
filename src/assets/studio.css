@@ -39,6 +39,12 @@ p.st-alert { padding-left: 0; }
 .st-spinner { width: 40px; height: 40px; align-self: center; border: 3px solid var(--sand); border-top-color: var(--taupe); border-radius: 50%; animation: st-spin 900ms linear infinite; }
 @keyframes st-spin { to { transform: rotate(360deg); } }
 
+.st-progress { display: grid; gap: 8px; width: 100%; max-width: 420px; margin: 4px auto; }
+.st-bar { height: 8px; border-radius: 999px; background: var(--sand); overflow: hidden; }
+.st-bar span { display: block; height: 100%; border-radius: inherit; background: var(--champagne); transition: width 600ms ease; }
+.st-progress-meta { display: flex; justify-content: space-between; margin: 0; font-size: 14px; color: var(--taupe); font-variant-numeric: tabular-nums; }
+.st-progress-stage { margin: 0; text-align: center; font-weight: 600; color: var(--espresso); }
+
 .st-result { display: grid; gap: 24px; align-items: start; }
 .st-canvas { display: block; max-width: 100%; max-height: 70vh; margin: 0 auto; border-radius: 12px; }
 .st-side { display: flex; flex-direction: column; gap: 16px; }
@@ -62,3 +68,13 @@ p.st-alert { padding-left: 0; }
 @media (prefers-reduced-motion: reduce) {
   .st-spinner { animation-duration: 3s; }
 }
+
+/* ---------- Simulación ---------- */
+.st-field { display: grid; gap: 6px; color: var(--espresso); }
+.studio .st-field input { min-width: 0; width: 100%; min-height: 48px; background: var(--bone); color: var(--espresso); border-color: var(--champagne); }
+.st-turnstile { min-height: 65px; }
+.st-compare { width: min(100%, 60vh * var(--ar)); margin: 0 auto; }
+.studio .st-compare .ba { aspect-ratio: var(--ar); border-radius: 12px; }
+
+/* La firma de la agencia (script externo) no se muestra donde hay fotos de rostros. */
+html:has(.studio) [data-neal-signature] { display: none !important; }
