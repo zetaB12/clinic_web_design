@@ -20,6 +20,12 @@ p.st-alert { padding-left: 0; }
 .studio input[type="checkbox"] { min-width: 0; flex: none; width: 20px; height: 20px; padding: 0; accent-color: var(--taupe); }
 .st-check { display: flex; align-items: flex-start; gap: 12px; padding: 4px 0; cursor: pointer; color: var(--espresso); }
 
+.st-options h2 { margin: 0; }
+.st-option-list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.st-option-list li { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--sand); border-radius: 16px; background: var(--bone); }
+.st-option-list h3, .st-option-list p { margin: 0; }
+.st-option-zones { font-size: 14px; color: var(--taupe); }
+.st-option-link { justify-self: start; font-weight: 600; color: var(--espresso); text-decoration: underline; text-underline-offset: 3px; }
 .st-actions { display: flex; flex-direction: column; gap: 12px; }
 .studio .btn { min-height: 48px; padding: 10px 20px; }
 .studio .btn.outline { background: transparent; border-color: var(--taupe); color: var(--taupe); }

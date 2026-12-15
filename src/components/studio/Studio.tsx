@@ -6,6 +6,7 @@ import FaceCanvas from "./FaceCanvas";
 import RegionSelector from "./RegionSelector";
 import SimulationConsent from "./SimulationConsent";
 import SimulationProgress from "./SimulationProgress";
+import TreatmentOptions from "./TreatmentOptions";
 import SimulationResult from "./SimulationResult";
 import { useSeo } from "../../hooks/useSeo";
 import { FILE_ERROR_TEXT, FILE_LIMITS, ISSUE_TEXT, MODEL_ERROR_TEXT, QUALITY, SIM_ERROR_TEXT } from "../../data/studio";
@@ -263,11 +264,14 @@ export default function Studio() {
       )}
 
       {step.name === "result" && (
-        <SimulationResult
-          simulation={step.simulation}
-          onAdjust={() => toRegions(step.face)}
-          onRestart={restart}
-        />
+        <>
+          <SimulationResult
+            simulation={step.simulation}
+            onAdjust={() => toRegions(step.face)}
+            onRestart={restart}
+          />
+          <TreatmentOptions regions={selected} />
+        </>
       )}
     </main>
   );

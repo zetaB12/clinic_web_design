@@ -7,10 +7,10 @@ const TARGET_PIXELS = 1024 * 1280;
 
 /** Cuánto se amplía cada zona, como fracción del ancho del rostro. */
 const GROW: Record<RegionId, number> = {
-  frente: 0.01, ojeras: 0.025, nariz: 0.02, labios: 0.02, mejillas: 0.01, mandibula: 0.03, piel: 0,
+  frente: 0.01, ojeras: 0.008, nariz: 0.02, labios: 0.02, mejillas: 0.01, mandibula: 0.03, piel: 0,
 };
 /** Cuánto se amplía el hueco protegido (ojo abierto, labios), como fracción del ancho del rostro. */
-const HOLE_GROW: Partial<Record<RegionId, number>> = { ojeras: 0.012 };
+const HOLE_GROW: Partial<Record<RegionId, number>> = { ojeras: 0.03 };
 const FEATHER = 0.02;
 
 export type Crop = { sx: number; sy: number; sw: number; sh: number; width: number; height: number };
@@ -74,13 +74,14 @@ function paintRegions(landmarks: Point[], regions: RegionId[], width: number, he
       ctx.lineWidth = grow * 2;
       ctx.stroke();
     }
-    if (!region.holes.length) continue;
+    const guarded = [...region.holes, ...region.protect];
+    if (!guarded.length) continue;
     const holeGrow = (HOLE_GROW[region.id] ?? 0) * faceWidth;
     for (const target of [ctx, guard.ctx]) {
       target.save();
       target.globalCompositeOperation = target === ctx ? "destination-out" : "source-over";
       target.beginPath();
-      region.holes.forEach(trace);
+      guarded.forEach(trace);
       target.fill();
       if (holeGrow > 0) {
         target.lineWidth = holeGrow * 2;

@@ -28,8 +28,8 @@ Visitors should be able to:
 
 ## 3. Current Status
 
-- Current phase: Phase 2.
-- Status: not started. Phase 1 validated by the user on 2026-12-14 (tested on a phone).
+- Current phase: Phase 3.
+- Status: in progress. Phase 1 validated by the user on 2026-12-14 (tested on a phone). Phase 2 validated by the user on 2026-12-15; still pending from it: iPhone/Android tests, tuning of frente/nariz/mejillas/mandíbula/piel, legal review, deployment.
 - Update this section only after the user validates a phase.
 
 ## 4. Development Principles

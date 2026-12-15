@@ -11,5 +11,11 @@ export const whatsappHref = (message: string) =>
 export const bookingMessage = (treatment: string) =>
   `Hola, quiero reservar una valoración para ${treatment}.`;
 
+/** Mensaje tras una simulación en REJUVENA AI Studio. Nunca incluye la foto. */
+export const studioMessage = (zones: string[]) =>
+  zones.length
+    ? `Hola, probé la simulación de REJUVENA AI Studio y me interesa una valoración para: ${zones.join(", ")}.`
+    : "Hola, probé la simulación de REJUVENA AI Studio y me interesa una valoración.";
+
 /** Teléfono para mostrar en pantalla (+51 900 000 000), derivado de PHONE. */
 export const phoneDisplay = `+${PHONE.slice(0, 2)} ${PHONE.slice(2, 5)} ${PHONE.slice(5, 8)} ${PHONE.slice(8)}`;

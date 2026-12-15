@@ -12,10 +12,10 @@ const FACE_OVAL = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 39
 // Borde superior del óvalo y, de vuelta, el borde superior de las cejas.
 const FOREHEAD = [54, 103, 67, 109, 10, 338, 297, 332, 284, 300, 293, 334, 296, 336, 9, 107, 66, 105, 63, 70];
 
-// Ojera (aproximada): banda bajo el ojo, del borde del párpado inferior al arco de abajo.
-// No incluye el párpado superior ni el ojo abierto.
-const RIGHT_UNDER_EYE = [33, 7, 163, 144, 145, 153, 154, 155, 133, 244, 233, 232, 231, 230, 229, 228, 31];
-const LEFT_UNDER_EYE = [263, 249, 390, 373, 374, 380, 381, 382, 362, 464, 453, 452, 451, 450, 449, 448, 261];
+// Ojera (aproximada): media luna bajo el ojo, entre el pliegue del párpado inferior
+// y la parte alta de la mejilla. No incluye el párpado ni el ojo abierto (se protege).
+const RIGHT_UNDER_EYE = [31, 228, 229, 230, 231, 232, 233, 244, 245, 128, 121, 120, 119, 118, 117, 111, 143, 35];
+const LEFT_UNDER_EYE = [261, 448, 449, 450, 451, 452, 453, 464, 465, 357, 350, 349, 348, 347, 346, 340, 372, 265];
 
 // Contorno del ojo abierto (se excluye de "Piel").
 const RIGHT_EYE = [33, 7, 163, 144, 145, 153, 154, 155, 133, 173, 157, 158, 159, 160, 161, 246];
@@ -40,19 +40,21 @@ const LEFT_CHEEK = [345, 346, 347, 348, 329, 371, 423, 426, 436, 432, 434, 416, 
 const JAWLINE = [132, 58, 172, 136, 150, 149, 176, 148, 152, 377, 400, 378, 379, 365, 397, 288, 361, 435, 367, 364, 394, 395, 369, 396, 175, 171, 140, 170, 169, 135, 138, 215];
 
 export const REGION_OPTIONS = [
-  { id: "frente", label: "Frente", polygons: [FOREHEAD], holes: [] },
-  { id: "ojeras", label: "Ojeras", polygons: [RIGHT_UNDER_EYE, LEFT_UNDER_EYE], holes: [] },
-  { id: "nariz", label: "Nariz", polygons: [NOSE], holes: [] },
-  { id: "labios", label: "Labios", polygons: [UPPER_LIP, LOWER_LIP], holes: [] },
-  { id: "mejillas", label: "Mejillas", polygons: [RIGHT_CHEEK, LEFT_CHEEK], holes: [] },
-  { id: "mandibula", label: "Mandíbula", polygons: [JAWLINE], holes: [] },
+  { id: "frente", label: "Frente", polygons: [FOREHEAD], holes: [], protect: [] },
+  { id: "ojeras", label: "Ojeras", polygons: [RIGHT_UNDER_EYE, LEFT_UNDER_EYE], holes: [], protect: [RIGHT_EYE, LEFT_EYE] },
+  { id: "nariz", label: "Nariz", polygons: [NOSE], holes: [], protect: [] },
+  { id: "labios", label: "Labios", polygons: [UPPER_LIP, LOWER_LIP], holes: [], protect: [] },
+  { id: "mejillas", label: "Mejillas", polygons: [RIGHT_CHEEK, LEFT_CHEEK], holes: [], protect: [] },
+  { id: "mandibula", label: "Mandíbula", polygons: [JAWLINE], holes: [], protect: [] },
   // Piel es una selección de todo el rostro, sin ojos ni labios.
-  { id: "piel", label: "Piel", polygons: [FACE_OVAL], holes: [RIGHT_EYE, LEFT_EYE, LIPS_OUTER] },
+  { id: "piel", label: "Piel", polygons: [FACE_OVAL], holes: [RIGHT_EYE, LEFT_EYE, LIPS_OUTER], protect: [] },
 ] as const satisfies readonly {
   id: string;
   label: string;
   polygons: Polygon[];
   holes: Polygon[];
+  /** Zonas que nunca se editan, aunque no se dibujen como hueco (p. ej. el ojo en Ojeras). */
+  protect: Polygon[];
 }[];
 
 export type RegionId = (typeof REGION_OPTIONS)[number]["id"];
