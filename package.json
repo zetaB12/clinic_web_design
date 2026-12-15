@@ -7,11 +7,14 @@
     "dev": "vite",
     "build": "node scripts/generate-sitemap.mjs && tsc -b && vite build",
     "lint": "eslint .",
+    "test": "node --test \"tests/**/*.test.ts\"",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.35",
     "@phosphor-icons/react": "^2.1.10",
     "gsap": "^3.15.0",
+    "heic-to": "1.6.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.5"

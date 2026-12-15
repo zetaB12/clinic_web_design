@@ -1,0 +1,57 @@
+/* REJUVENA AI Studio: fondo Bone, texto Espresso / Taupe. Primero móvil. */
+body:has(.studio) { background: var(--bone); }
+
+.studio { min-height: 100vh; padding: calc(64px + 40px) 16px 80px; color: var(--espresso); color-scheme: light; }
+.st-head { text-align: center; margin-bottom: 32px; }
+.studio .eyebrow { color: var(--taupe); margin-bottom: 12px; }
+.st-head h1 { font-size: 32px; line-height: 1.15; }
+
+.st-card { max-width: 520px; margin: 0 auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; background: #fbf8f4; border: 1px solid var(--sand); border-radius: 16px; }
+.st-card.wide { max-width: 960px; }
+.st-card h2 { font-size: 24px; line-height: 1.2; }
+.st-card h2:focus { outline: none; }
+.st-card p, .st-card li { color: var(--taupe); }
+.st-tips, .st-alert { padding-left: 20px; display: grid; gap: 8px; }
+.st-alert { font-weight: 500; }
+p.st-alert { padding-left: 0; }
+.st-note { font-size: 14px; line-height: 20px; }
+
+/* index.css da estilo oscuro a todos los input: aquí se anula para las casillas. */
+.studio input[type="checkbox"] { min-width: 0; flex: none; width: 20px; height: 20px; padding: 0; accent-color: var(--taupe); }
+.st-check { display: flex; align-items: flex-start; gap: 12px; padding: 4px 0; cursor: pointer; color: var(--espresso); }
+
+.st-actions { display: flex; flex-direction: column; gap: 12px; }
+.studio .btn { min-height: 48px; padding: 10px 20px; }
+.studio .btn.outline { background: transparent; border-color: var(--taupe); color: var(--taupe); }
+.studio .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.st-video { border-radius: 12px; overflow: hidden; background: var(--sand); }
+/* Vista previa en espejo, como la espera quien se mira. */
+.st-video video { display: block; width: 100%; max-height: 60vh; object-fit: contain; transform: scaleX(-1); }
+
+.st-spinner { width: 40px; height: 40px; align-self: center; border: 3px solid var(--sand); border-top-color: var(--taupe); border-radius: 50%; animation: st-spin 900ms linear infinite; }
+@keyframes st-spin { to { transform: rotate(360deg); } }
+
+.st-result { display: grid; gap: 24px; align-items: start; }
+.st-canvas { display: block; max-width: 100%; max-height: 70vh; margin: 0 auto; border-radius: 12px; }
+.st-side { display: flex; flex-direction: column; gap: 16px; }
+.st-regions { border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.st-regions legend { font-weight: 600; margin-bottom: 12px; }
+.st-chip { position: relative; cursor: pointer; }
+.studio .st-chip input { position: absolute; opacity: 0; }
+.st-chip span { display: flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--champagne); border-radius: 999px; color: var(--taupe); transition: background-color 200ms ease, color 200ms ease; }
+.st-chip input:checked + span { background: var(--taupe); border-color: var(--taupe); color: var(--bone); }
+.st-chip input:focus-visible + span { outline: 2px solid var(--espresso); outline-offset: 2px; }
+
+@media (min-width: 768px) {
+  .st-card { padding: 32px; }
+  .st-actions { flex-direction: row; }
+  .st-result { grid-template-columns: 1.2fr 1fr; gap: 32px; }
+}
+@media (min-width: 901px) {
+  .studio { padding-top: calc(80px + 56px); }
+  .st-head h1 { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-spinner { animation-duration: 3s; }
+}
