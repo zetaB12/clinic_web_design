@@ -1,22 +1,22 @@
 /* Paleta de marca (skill, B0). Tema oscuro. Sin #000000 ni #FFFFFF. */
 /* Alice (fuente de marca): autoalojada en /public/fonts. Solo para el wordmark REJUVENA. */
 @font-face {
-  font-family: "Alice";
+  font-family: 'Alice';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/alice-latin.woff2") format("woff2");
+  src: url('/fonts/alice-latin.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
     U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Alice";
+  font-family: 'Alice';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/alice-latin-ext.woff2") format("woff2");
+  src: url('/fonts/alice-latin-ext.woff2') format('woff2');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
     U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -37,13 +37,13 @@
   --line: rgba(228, 215, 198, 0.16);
 
   /* Tipografía unificada: títulos en serif Cormorant Garamond, cuerpo en Geist. */
-  --font-display: "Cormorant Garamond", "Bodoni Moda", Georgia, serif;
+  --font-display: 'Cormorant Garamond', 'Bodoni Moda', Georgia, serif;
   --heading-tracking: 0.05em;
-  --font-brand: "Alice", "Cormorant Garamond", Georgia, serif;
+  --font-brand: 'Alice', 'Cormorant Garamond', Georgia, serif;
 
   --nav-h: 80px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  font-family: "Geist", system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   color-scheme: dark;
 }
 * {
@@ -76,7 +76,7 @@ h3 {
 .results-eyebrow,
 .tx-eyebrow,
 .ab-eyebrow {
-  font-family: "Geist", system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   font-size: 13px;
   line-height: 16px;
   font-weight: 500;
@@ -204,7 +204,7 @@ a {
   transition: color 300ms ease-in-out;
 }
 .nav ul a::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
@@ -214,17 +214,17 @@ a {
   transform: scaleX(0);
   transition: transform 400ms var(--ease);
 }
-.nav ul a[aria-current="page"] {
+.nav ul a[aria-current='page'] {
   font-weight: 600;
 }
-.nav ul a[aria-current="page"]::after {
+.nav ul a[aria-current='page']::after {
   transform: none;
 }
 section[id] {
   scroll-margin-top: var(--nav-h);
 }
 .nav ul a:hover,
-.nav ul a[aria-current="page"] {
+.nav ul a[aria-current='page'] {
   color: var(--nav-accent);
 }
 .nav-toggle {
@@ -249,13 +249,13 @@ section[id] {
 .nav-toggle span + span {
   margin-top: 4px;
 }
-.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+.nav-toggle[aria-expanded='true'] span:nth-child(1) {
   transform: translateY(6px) rotate(45deg);
 }
-.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+.nav-toggle[aria-expanded='true'] span:nth-child(2) {
   opacity: 0;
 }
-.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+.nav-toggle[aria-expanded='true'] span:nth-child(3) {
   transform: translateY(-6px) rotate(-45deg);
 }
 
@@ -311,7 +311,7 @@ section[id] {
 /* Capa espresso que aparece cuando el menú se vuelve blanco. */
 .nav .btn.sm::before,
 .nav ul li.nav-cta-item .btn::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -322,7 +322,7 @@ section[id] {
 /* Destello que cruza el botón al pasar el cursor. */
 .nav .btn.sm::after,
 .nav ul li.nav-cta-item .btn::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   bottom: 0;
@@ -457,7 +457,7 @@ section[id] {
 }
 .hero-copy .hero-label::after,
 .hero-info .hero-label::after {
-  content: "";
+  content: '';
   width: 84px;
   height: 1px;
   background: currentColor;
@@ -468,9 +468,14 @@ section[id] {
   flex-wrap: wrap;
   gap: 16px;
 }
+.hero-actions .btn svg {
+  width: 17px;
+  height: 17px;
+}
 .hero-actions .btn {
-  min-height: 54px;
-  padding: 12px 28px;
+  padding: 10px 26px;
+  font-size: 14px;
+  line-height: 24px;
   border-radius: 999px;
   font-weight: 500;
   background: linear-gradient(135deg, #f0d4a8 0%, #d9b384 50%, #bd9464 100%);
@@ -577,8 +582,15 @@ section[id] {
   animation-delay: 300ms;
 }
 @keyframes scroll-cue {
-  0%, 100% { opacity: 0.35; transform: translateY(0); }
-  50% { opacity: 1; transform: translateY(2px); }
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(2px);
+  }
 }
 @media (max-width: 640px) {
   .scroll-cue {
@@ -672,7 +684,7 @@ h2.title {
   transform: none;
 }
 .trust-item strong {
-  font-family: "Bodoni Moda", "Playfair Display", Georgia, serif;
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
   font-weight: 400;
   font-size: clamp(36px, 5vw, 56px);
   line-height: 1;
@@ -703,7 +715,6 @@ h2.title {
 .tagline .w.on {
   opacity: 1;
 }
-
 
 details {
   background: var(--sec);
@@ -760,7 +771,7 @@ input {
 input::placeholder {
   color: rgba(228, 215, 198, 0.6);
 }
-input[aria-invalid="true"] {
+input[aria-invalid='true'] {
   border-color: var(--accent);
 }
 .cta .msg {
@@ -966,7 +977,7 @@ input[aria-invalid="true"] {
     gap: 10px;
   }
   .hero-actions .btn {
-    min-height: 48px;
+    min-height: 44px;
     padding: 10px 16px;
   }
   .hero-points {
