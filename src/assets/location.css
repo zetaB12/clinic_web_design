@@ -1,0 +1,16 @@
+.lc { padding: 96px 4.5%; background: var(--bone); color: var(--espresso); scroll-margin-top: var(--nav-h); }
+.lc-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: center; }
+.lc-eyebrow { font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--taupe); margin-bottom: 16px; }
+.lc h2 { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.15; margin-bottom: 32px; color: var(--espresso); }
+.lc dl { display: grid; gap: 20px; margin-bottom: 32px; border-top: 1px solid var(--champagne); padding-top: 28px; }
+.lc dt { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--taupe); margin-bottom: 6px; }
+.lc dd { font-size: 18px; line-height: 28px; }
+.lc-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.lc .btn { padding: 12px 22px; text-decoration: none; }
+.lc .btn:focus-visible { outline: 2px solid var(--espresso); outline-offset: 3px; }
+.lc-map { aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: var(--sand); }
+.lc-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 900px) {
+  .lc { padding: 72px 16px; }
+  .lc-grid { grid-template-columns: 1fr; gap: 40px; }
+}

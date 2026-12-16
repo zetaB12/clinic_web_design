@@ -5,7 +5,7 @@ import TreatmentsCarousel from "./components/TreatmentsCarousel";
 import "./index.css";
 import Process from "./components/Process";
 import Faq from "./components/Faq";
-import Reserve from "./components/Reserve";
+import Location from "./components/Location";
 import Footer from "./components/Footer";
 import Tagline from "./components/Tagline";
 import { useSeo } from "./hooks/useSeo";
@@ -84,7 +84,7 @@ export default function App() {
           <ResultsGallery />
         </CurtainReveal>
         <Faq />
-        <Reserve />
+        <Location />
       </main>
       <Footer />
     </>

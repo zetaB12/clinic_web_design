@@ -1,3 +1,4 @@
+import { bookingHref } from "../data/contact";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -6,13 +7,14 @@ const NAV = [
   ["nosotros", "Nosotros"],
   ["tratamientos", "Tratamientos"],
   ["resultados", "Resultados"],
-  ["reservar", "Contacto"],
+  ["contacto", "Contacto"],
 ] as const;
 
 // Secciones sin enlace propio cuentan para la entrada del menú que las precede.
 const NAV_OF: Record<string, string> = {
   proceso: "tratamientos",
   faq: "resultados",
+  ubicacion: "contacto",
   resultados: "resultados",
 };
 
@@ -114,15 +116,15 @@ const Header = () => {
             </li>
           ))}
           <li className="nav-cta-item">
-            <Link className="btn" to="/#reservar">
+            <a className="btn" href={bookingHref} target="_blank" rel="noopener noreferrer">
               Reservar cita
-            </Link>
+            </a>
           </li>
         </ul>
       </div>
-      <Link className="btn sm" to="/#reservar">
+      <a className="btn sm" href={bookingHref} target="_blank" rel="noopener noreferrer">
         Reservar cita
-      </Link>
+      </a>
       <button
         className="nav-toggle"
         aria-label="Menú"

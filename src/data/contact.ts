@@ -19,3 +19,6 @@ export const studioMessage = (zones: string[]) =>
 
 /** Teléfono para mostrar en pantalla (+51 900 000 000), derivado de PHONE. */
 export const phoneDisplay = `+${PHONE.slice(0, 2)} ${PHONE.slice(2, 5)} ${PHONE.slice(5, 8)} ${PHONE.slice(8)}`;
+
+/** Destino de los botones "Agendar" y "Reservar". */
+export const bookingHref = whatsappHref(bookingMessage("una valoración"));

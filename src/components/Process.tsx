@@ -1,3 +1,4 @@
+import { bookingHref } from "../data/contact";
 import { STEPS } from "../data/const";
 import "../assets/process.css";
 
@@ -25,7 +26,7 @@ const Process = () => {
           ))}
         </ol>
         <div className="pr-cta reveal">
-          <a className="pr-btn" href="#reservar">
+          <a className="pr-btn" href={bookingHref} target="_blank" rel="noopener noreferrer">
             Reserva tu valoración
           </a>
           <span>Cancelación gratuita hasta 24 horas antes.</span>

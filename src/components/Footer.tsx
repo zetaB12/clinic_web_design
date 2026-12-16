@@ -28,7 +28,7 @@ const Mark = () => (
 
 const Footer = () => {
   return (
-    <footer className="ft">
+    <footer className="ft" id="contacto">
       <div className="ft-wrap">
         <div className="ft-top">
           <div className="ft-brand">
@@ -39,22 +39,6 @@ const Footer = () => {
               Realzamos tu belleza natural con criterio médico, precisión y un
               plan claro desde la primera consulta.
             </p>
-          </div>
-          <div className="ft-cta">
-            <p className="ft-cta-title">Empieza con una valoración de 40 minutos</p>
-            <div className="ft-cta-row">
-              <Link className="btn" to="/#reservar">
-                Reservar cita
-              </Link>
-              <a
-                className="btn outline"
-                href={whatsappHref(bookingMessage("una valoración"))}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsappLogoIcon size={18} aria-hidden="true" /> WhatsApp
-              </a>
-            </div>
           </div>
         </div>
 

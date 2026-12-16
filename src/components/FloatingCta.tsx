@@ -39,7 +39,7 @@ export default function FloatingCta() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
-    const form = document.getElementById("reservar");
+    const form = document.getElementById("contacto");
     const io = new IntersectionObserver(([e]) => setAtForm(e.isIntersecting), {
       threshold: 0.2,
     });

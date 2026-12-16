@@ -1,3 +1,4 @@
+import { bookingHref } from "../data/contact";
 import { useEffect, useRef } from "react";
 import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react";
 import gsap from "gsap";
@@ -139,7 +140,7 @@ export default function About() {
           </ul>
           <a
             className="ab-cta ab-r"
-            href="#reservar"
+            href={bookingHref} target="_blank" rel="noopener noreferrer"
             style={{ "--d": "800ms" } as React.CSSProperties}
           >
             Reserva tu valoración{" "}
