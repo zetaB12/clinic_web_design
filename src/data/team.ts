@@ -7,38 +7,28 @@ export type Doctor = {
   summary: string;
   /** Ruta dentro de public/, p. ej. "image/equipo/jhordan.webp" (vertical, 4:5). */
   photo?: string;
-  /** Tarjeta de ejemplo: solo se muestra en desarrollo, nunca en producción. */
-  demo?: boolean;
 };
 
-const REAL: Doctor[] = [
+export const TEAM: Doctor[] = [
   {
-    name: "Dr. Jhordan Bolaños",
-    role: "Equipo médico",
-    bio: "En Rejuvena, cada tratamiento empieza con una valoración: escuchamos lo que buscas, evaluamos tu caso y te proponemos un plan a tu medida, con resultados naturales.",
-    summary: "Medicina estética en Rejuvena, Trujillo.",
-    photo: "image/equipo/jhordan.webp",
+    name: 'Dr. Jhordan Bolaños',
+    role: 'Equipo médico',
+    bio: 'En Rejuvena, cada tratamiento empieza con una valoración: escuchamos lo que buscas, evaluamos tu caso y te proponemos un plan a tu medida, con resultados naturales.',
+    summary: 'Medicina estética en Rejuvena, Trujillo.',
+    photo: 'image/equipo/jhordan.webp'
   },
+  {
+    name: 'Dr. José Pérez',
+    role: 'Equipo médico',
+    bio: 'Te acompaña desde la valoración hasta el control después del tratamiento, explicándote cada paso para que decidas con calma y con la información completa.',
+    summary: 'Medicina estética en Rejuvena, Trujillo.',
+    photo: 'image/equipo/jose-perez.webp'
+  },
+  {
+    name: 'Dra. Karla Abanto',
+    role: 'Equipo médico',
+    bio: 'Escucha lo que quieres mejorar y te propone un plan acorde a tu piel y a tus rasgos, buscando un resultado natural que siga siendo tuyo.',
+    summary: 'Medicina estética en Rejuvena, Trujillo.',
+    photo: 'image/equipo/karla-abanto.webp'
+  }
 ];
-
-// Solo en desarrollo: en el build de producción esta lista desaparece.
-const DEMO: Doctor[] = import.meta.env.DEV
-  ? [
-  {
-    name: "Nombre del médico 2",
-    role: "Especialidad",
-    bio: "Tarjeta de ejemplo. Aquí va la presentación del segundo médico: su especialidad, su formación y cómo atiende a sus pacientes.",
-    summary: "Resumen corto: especialidad y años de experiencia.",
-    demo: true,
-  },
-  {
-    name: "Nombre del médico 3",
-    role: "Especialidad",
-    bio: "Tarjeta de ejemplo. Aquí va la presentación del tercer médico. Al pasar la carta, este texto cambia junto con la foto y el nombre.",
-    summary: "Resumen corto: especialidad y años de experiencia.",
-    demo: true,
-  },
-    ]
-  : [];
-
-export const TEAM: Doctor[] = [...REAL, ...DEMO];

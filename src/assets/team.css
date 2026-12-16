@@ -15,28 +15,62 @@
 
 .tm-side { display: grid; justify-items: center; gap: 28px; }
 .tm-deck { position: relative; display: grid; width: min(360px, calc(100% - 72px)); margin-right: 68px; }
-.tm-card { grid-area: 1 / 1; display: flex; flex-direction: column; background: #1b1713; border: 1px solid rgba(229, 189, 139, 0.14); border-radius: 18px; overflow: hidden; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5); transform-origin: 50% 100%; transition: transform 520ms var(--ease), opacity 320ms ease, filter 520ms ease; cursor: pointer; filter: brightness(0.55); user-select: none; }
-.tm-card.is-top { filter: none; cursor: grab; touch-action: pan-y; }
+/* .tm-card coloca la carta en la baraja (y recibe el puntero); .tm-face es lo que se ve y lo que sube. */
+.tm-card { grid-area: 1 / 1; display: flex; flex-direction: column; transform-origin: 50% 100%; transition: transform 520ms var(--ease), opacity 320ms ease; cursor: pointer; user-select: none; }
+/* La máscara recorta la cara entera de una vez: sin ella, al girar la carta se cuela una línea clara por los cantos. */
+.tm-face { position: relative; flex: 1; background: #1b1713; border-radius: 10px; overflow: hidden; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7); filter: brightness(0.55); transform-origin: 50% 100%; transition: transform 420ms var(--ease), filter 420ms ease; }
+.tm-card.is-top { cursor: grab; touch-action: pan-y; }
+.tm-card.is-top .tm-face { filter: none; }
+@media (hover: hover) {
+  /* La baraja se abre a la izquierda y la carta señalada sube y se presenta. Solo se mueven
+     las caras: las .tm-card quedan quietas, así el cursor no pierde el hover. */
+  .tm-card:not(.is-top):hover .tm-face { transform: translateY(-56px) rotate(-6deg); filter: none; }
+  .tm-deck:has(.tm-card:not(.is-top):hover) .tm-card.is-top .tm-face { transform: translateX(-54px) rotate(-8deg); filter: brightness(0.6); }
+  .tm-deck:has(.tm-card[data-pos="2"]:hover) .tm-card[data-pos="1"] .tm-face { transform: translateX(-30px) rotate(-7deg); }
+}
+.tm-card:not(.is-top):active .tm-face { transform: translateY(-34px); filter: brightness(0.85); }
+.tm-card.is-pull:not(.is-top) .tm-face { transform: translateY(-120px); filter: none; transition-duration: 320ms; }
 .tm-card.is-drag { transition: none; cursor: grabbing; }
 .tm-card.is-out { opacity: 0; transition: transform 320ms ease-in, opacity 320ms ease-in; }
-.tm-photo { aspect-ratio: 4 / 4.6; display: flex; align-items: center; justify-content: center; background: #e4d7c6; color: #8d7555; }
+.tm-photo { position: relative; aspect-ratio: 2 / 3; display: flex; align-items: center; justify-content: center; background: #0c0907; color: #8d7555; }
 .tm-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
-.tm-card-info { flex: 1; padding: 20px 22px 24px; border-top: 1px solid rgba(229, 189, 139, 0.14); }
-.tm-role { font-size: 11px; line-height: 16px; letter-spacing: 0.26em; text-transform: uppercase; color: #e5bd8b; }
-.tm-name { font-family: var(--font-display); font-size: 24px; line-height: 30px; margin: 8px 0 6px; }
-.tm-summary { font-size: 14px; line-height: 21px; color: rgba(245, 240, 233, 0.62); }
+.tm-photo::after { content: ""; position: absolute; inset: -2px; background: linear-gradient(transparent 48%, rgba(12, 9, 7, 0.55) 68%, rgba(12, 9, 7, 0.94)); }
+.tm-card-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; }
+.tm-role { display: flex; align-items: center; gap: 10px; font-size: 11px; line-height: 16px; letter-spacing: 0.26em; text-transform: uppercase; color: #e5bd8b; }
+.tm-role::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.tm-name { font-family: var(--font-display); font-size: 28px; line-height: 32px; margin: 8px 0 6px; }
+.tm-summary { font-size: 14px; line-height: 21px; color: rgba(245, 240, 233, 0.75); }
 
-.tm-nav { display: flex; align-items: center; gap: 18px; }
-.tm-nav button { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(229, 189, 139, 0.45); background: transparent; color: #e5bd8b; cursor: pointer; transition: background-color 300ms ease, color 300ms ease; }
-.tm-nav button:hover { background: #e5bd8b; color: #100e0c; }
-.tm-nav span { min-width: 3.5em; text-align: center; font-size: 13px; letter-spacing: 0.2em; color: rgba(245, 240, 233, 0.7); font-variant-numeric: tabular-nums; }
+.tm-hint { display: none; font-size: 12px; line-height: 16px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(245, 240, 233, 0.6); text-align: center; }
+.tm-nav { display: flex; align-items: center; gap: 6px; }
+.tm-nav button { height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; cursor: pointer; }
+.tm-dots { display: flex; }
+.tm-dot { padding: 0 5px; border-radius: 6px; }
+.tm-dot::before { content: ""; display: block; width: 16px; height: 1px; background: rgba(245, 240, 233, 0.28); transition: width 420ms var(--ease), background-color 300ms ease; }
+.tm-dot:hover::before { background: rgba(229, 189, 139, 0.6); }
+.tm-dot[aria-current="true"]::before { width: 32px; background: #e5bd8b; }
+
+/* Indicadores de arrastre: la doble flecha del hero, hacia cada lado. Solo con mouse, sobre la carta de arriba. */
+.tm-cue { display: none; position: absolute; top: 42%; z-index: 1; width: 26px; height: 26px; color: #f5f0e9; pointer-events: none; opacity: 0; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55)); transition: opacity 320ms ease; }
+.tm-cue.is-left { left: 8px; rotate: 90deg; }
+.tm-cue.is-right { right: 8px; rotate: -90deg; }
+.tm-cue path { animation: tm-cue 2400ms ease-in-out infinite; }
+.tm-cue path + path { animation-delay: 300ms; }
+@keyframes tm-cue { 0%, 100% { opacity: 0.35; transform: translateY(0); } 50% { opacity: 1; transform: translateY(2px); } }
+@media (hover: hover) {
+  .tm-card.is-top .tm-cue { display: block; }
+  .tm-card.is-top:hover:not(.is-out) .tm-cue { opacity: 0.75; }
+}
+@media (prefers-reduced-motion: reduce) { .tm-cue path { animation: none; } }
 
 @media (max-width: 900px) {
   .tm { padding: 72px 16px; }
   .tm-wrap { grid-template-columns: 1fr; gap: 48px; }
   .tm-info { min-height: 210px; }
   .tm-deck { width: min(300px, calc(100% - 64px)); margin-right: 56px; }
+  .tm-side { gap: 20px; }
+  .tm-hint { display: block; margin-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tm-card, .tm-info { transition: none; animation: none; }
+  .tm-card, .tm-face, .tm-info { transition: none; animation: none; }
 }
