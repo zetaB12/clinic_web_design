@@ -12,6 +12,8 @@ const NAV = [
 
 // Secciones sin enlace propio cuentan para la entrada del menú que las precede.
 const NAV_OF: Record<string, string> = {
+  cinta: "nosotros",
+  equipo: "nosotros",
   proceso: "tratamientos",
   faq: "resultados",
   ubicacion: "contacto",

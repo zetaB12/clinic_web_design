@@ -1,0 +1,42 @@
+/* Equipo médico: texto a la izquierda y baraja de tarjetas a la derecha. */
+.tm { position: relative; overflow: hidden; background: #100e0c; color: var(--bone); padding: 104px 4.5%; scroll-margin-top: var(--nav-h); }
+.tm-mark { position: absolute; left: -0.06em; bottom: -0.28em; font-family: var(--font-display); font-size: clamp(280px, 38vw, 560px); line-height: 1; color: rgba(245, 240, 233, 0.035); pointer-events: none; user-select: none; }
+.tm-wrap { position: relative; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.tm-eyebrow { display: flex; align-items: center; gap: 18px; font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #e5bd8b; margin-bottom: 24px; }
+.tm-eyebrow::after { content: ""; width: 56px; height: 1px; background: currentColor; opacity: 0.7; }
+.tm h2 { font-size: clamp(34px, 4.2vw, 58px); line-height: 1.08; text-transform: none; letter-spacing: 0; max-width: 560px; }
+.tm-info { min-height: 188px; margin: 28px 0 32px; padding-top: 28px; border-top: 1px solid rgba(229, 189, 139, 0.25); max-width: 520px; animation: tm-in 500ms var(--ease) both; }
+.tm-info h3 { font-size: 28px; line-height: 34px; font-style: italic; text-transform: none; letter-spacing: 0; color: #e5bd8b; margin-bottom: 12px; }
+.tm-info p { font-size: 17px; line-height: 29px; color: rgba(245, 240, 233, 0.72); }
+@keyframes tm-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.tm-cta { display: inline-flex; align-items: center; min-height: 50px; padding: 12px 28px; border-radius: 999px; border: 1px solid rgba(229, 189, 139, 0.55); color: #e5bd8b; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; transition: background-color 300ms ease, color 300ms ease; }
+.tm-cta:hover { background: #e5bd8b; color: #100e0c; }
+.tm-cta:focus-visible, .tm-nav button:focus-visible { outline: 2px solid #e5bd8b; outline-offset: 3px; }
+
+.tm-side { display: grid; justify-items: center; gap: 28px; }
+.tm-deck { position: relative; display: grid; width: min(360px, calc(100% - 72px)); margin-right: 68px; }
+.tm-card { grid-area: 1 / 1; display: flex; flex-direction: column; background: #1b1713; border: 1px solid rgba(229, 189, 139, 0.14); border-radius: 18px; overflow: hidden; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5); transform-origin: 50% 100%; transition: transform 520ms var(--ease), opacity 320ms ease, filter 520ms ease; cursor: pointer; filter: brightness(0.55); user-select: none; }
+.tm-card.is-top { filter: none; cursor: grab; touch-action: pan-y; }
+.tm-card.is-drag { transition: none; cursor: grabbing; }
+.tm-card.is-out { opacity: 0; transition: transform 320ms ease-in, opacity 320ms ease-in; }
+.tm-photo { aspect-ratio: 4 / 4.6; display: flex; align-items: center; justify-content: center; background: #e4d7c6; color: #8d7555; }
+.tm-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
+.tm-card-info { flex: 1; padding: 20px 22px 24px; border-top: 1px solid rgba(229, 189, 139, 0.14); }
+.tm-role { font-size: 11px; line-height: 16px; letter-spacing: 0.26em; text-transform: uppercase; color: #e5bd8b; }
+.tm-name { font-family: var(--font-display); font-size: 24px; line-height: 30px; margin: 8px 0 6px; }
+.tm-summary { font-size: 14px; line-height: 21px; color: rgba(245, 240, 233, 0.62); }
+
+.tm-nav { display: flex; align-items: center; gap: 18px; }
+.tm-nav button { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(229, 189, 139, 0.45); background: transparent; color: #e5bd8b; cursor: pointer; transition: background-color 300ms ease, color 300ms ease; }
+.tm-nav button:hover { background: #e5bd8b; color: #100e0c; }
+.tm-nav span { min-width: 3.5em; text-align: center; font-size: 13px; letter-spacing: 0.2em; color: rgba(245, 240, 233, 0.7); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .tm { padding: 72px 16px; }
+  .tm-wrap { grid-template-columns: 1fr; gap: 48px; }
+  .tm-info { min-height: 210px; }
+  .tm-deck { width: min(300px, calc(100% - 64px)); margin-right: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-card, .tm-info { transition: none; animation: none; }
+}

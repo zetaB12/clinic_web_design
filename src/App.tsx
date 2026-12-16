@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import ResultsGallery from "./components/ResultsGallery";
 import About from "./components/About";
+import Team from "./components/Team";
+import Ribbon from "./components/Ribbon";
 import TreatmentsCarousel from "./components/TreatmentsCarousel";
 import "./index.css";
 import Process from "./components/Process";
@@ -78,6 +80,8 @@ export default function App() {
         <ScrollHero />
         <Tagline />
         <About />
+        <Ribbon />
+        <Team />
         <TreatmentsCarousel />
         <CurtainReveal>
           <Process />

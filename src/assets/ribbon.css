@@ -1,0 +1,14 @@
+.ribbon { overflow: hidden; background: #100e0c; color: rgba(245, 240, 233, 0.34); padding: 12px 0; border-top: 1px solid rgba(229, 189, 139, 0.2); border-bottom: 1px solid rgba(229, 189, 139, 0.08); }
+.ribbon-track { display: flex; width: max-content; animation: ribbon 60s linear infinite; }
+.ribbon-half { display: flex; }
+.ribbon-half span { display: flex; align-items: center; white-space: nowrap; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; }
+.ribbon-half span::after { content: ""; flex: none; width: 5px; height: 5px; margin: 0 56px 0 24px; background: rgba(191, 148, 90, 0.6); transform: rotate(45deg); }
+@keyframes ribbon { to { transform: translateX(-50%); } }
+@media (max-width: 640px) {
+  .ribbon { padding: 10px 0; }
+  .ribbon-half span { font-size: 10px; letter-spacing: 0.2em; }
+  .ribbon-half span::after { margin: 0 32px 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track { animation: none; }
+}
