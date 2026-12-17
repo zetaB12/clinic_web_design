@@ -16,7 +16,7 @@ body:has(.td), body:has(.td-404) { background: var(--bone); }
 .td-lead { font-size: 18px; line-height: 30px; color: #5f5348; max-width: 520px; margin-bottom: 36px; }
 .td-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; }
 .td-assure { font-size: 14px; line-height: 20px; color: #6b5d50; max-width: 26ch; }
-.td-hero-img { margin: 0; aspect-ratio: 4 / 4.2; border-radius: 20px; overflow: hidden; background: var(--sand); }
+.td-hero-img { margin: 0; aspect-ratio: 4 / 4.2; overflow: hidden; background: var(--sand); }
 .td-hero-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .td-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--champagne); margin-top: 8px; }
 .td-facts div { padding: 24px 24px 0 0; }
@@ -55,7 +55,7 @@ body:has(.td), body:has(.td-404) { background: var(--bone); }
 
 /* Beneficios: tarjetas */
 .td-cards { list-style: none; display: grid; grid-template-columns: repeat(min(var(--n, 3), 4), 1fr); gap: 20px; }
-.td-cards li { padding: 36px 32px 40px; background: #ebe3da; border-radius: 16px; }
+.td-cards li { padding: 36px 32px 40px; background: #ebe3da; }
 .t-sand .td-cards li { background: var(--bone); }
 .td-cards svg { color: #8a6b3f; margin-bottom: 20px; }
 .td-cards h3 { margin-bottom: 10px; }
@@ -64,7 +64,7 @@ body:has(.td), body:has(.td-404) { background: var(--bone); }
 /* Indicaciones / cuidados: dos columnas */
 .td-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 980px; margin: 0 auto; }
 .td-two.single { grid-template-columns: minmax(0, 560px); justify-content: center; }
-.td-col { padding: 36px 36px 40px; border-radius: 16px; background: var(--bone); }
+.td-col { padding: 36px 36px 40px; background: var(--bone); }
 .t-bone .td-col { background: #ebe3da; }
 .td-col h3 { margin-bottom: 20px; }
 .td-col ul { list-style: none; display: grid; gap: 14px; }
@@ -95,7 +95,7 @@ body:has(.td), body:has(.td-404) { background: var(--bone); }
 .td-results { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
 .td-results figure { margin: 0; }
 .td-pair { display: flex; gap: 12px; }
-.td-pair > div { position: relative; border-radius: 12px; overflow: hidden; background: var(--sand); }
+.td-pair > div { position: relative; overflow: hidden; background: var(--sand); }
 .td-pair img { display: block; height: 340px; width: auto; max-width: 100%; }
 .td-pair span { position: absolute; left: 10px; bottom: 10px; padding: 4px 12px; border-radius: 999px; background: rgba(42, 36, 32, 0.78); color: var(--bone); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
 .td-results figcaption { margin-top: 14px; text-align: center; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--taupe); }
@@ -167,7 +167,7 @@ body:has(.td), body:has(.td-404) { background: var(--bone); }
 .td-facts div:nth-child(3) { animation-delay: 740ms; }
 .td-facts div:nth-child(4) { animation-delay: 830ms; }
 @keyframes td-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-@keyframes td-curtain { from { clip-path: inset(0 0 100% 0 round 20px); } to { clip-path: inset(0 0 0 0 round 20px); } }
+@keyframes td-curtain { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 .td-hero-img img { transform: scale(1.14); will-change: transform; }
 
 /* Columna de título fija mientras se lee el contenido (escritorio). */

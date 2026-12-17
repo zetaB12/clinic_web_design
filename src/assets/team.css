@@ -18,7 +18,7 @@
 /* .tm-card coloca la carta en la baraja (y recibe el puntero); .tm-face es lo que se ve y lo que sube. */
 .tm-card { grid-area: 1 / 1; display: flex; flex-direction: column; transform-origin: 50% 100%; transition: transform 520ms var(--ease), opacity 320ms ease; cursor: pointer; user-select: none; }
 /* La máscara recorta la cara entera de una vez: sin ella, al girar la carta se cuela una línea clara por los cantos. */
-.tm-face { position: relative; flex: 1; background: #1b1713; border-radius: 10px; overflow: hidden; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7); filter: brightness(0.55); transform-origin: 50% 100%; transition: transform 420ms var(--ease), filter 420ms ease; }
+.tm-face { position: relative; flex: 1; background: #1b1713; border-radius: 0; overflow: hidden; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7); filter: brightness(0.55); transform-origin: 50% 100%; transition: transform 420ms var(--ease), filter 420ms ease; }
 .tm-card.is-top { cursor: grab; touch-action: pan-y; }
 .tm-card.is-top .tm-face { filter: none; }
 @media (hover: hover) {

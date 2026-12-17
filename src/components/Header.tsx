@@ -10,14 +10,26 @@ const NAV = [
   ["contacto", "Contacto"],
 ] as const;
 
-// Secciones sin enlace propio cuentan para la entrada del menú que las precede.
-const NAV_OF: Record<string, string> = {
-  cinta: "nosotros",
-  equipo: "nosotros",
-  proceso: "tratamientos",
-  faq: "resultados",
-  ubicacion: "contacto",
-  resultados: "resultados",
+// Dónde empieza cada entrada del menú, en orden de página. Lo que hay entre dos marcas
+// (cinta, equipo, proceso, preguntas...) cuenta para la entrada anterior.
+const STARTS = [
+  ["nosotros", "nosotros"],
+  ["tratamientos", "tratamientos"],
+  ["resultados", "resultados"],
+  ["ubicacion", "contacto"],
+  ["contacto", "contacto"],
+] as const;
+
+/** La entrada activa es la de la última sección cuyo inicio ya pasó el 40% de la pantalla. */
+const sectionAt = () => {
+  const root = document.documentElement;
+  if (window.scrollY + window.innerHeight >= root.scrollHeight - 4) return "contacto";
+  let current = "main";
+  for (const [id, entry] of STARTS) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = entry;
+  }
+  return current;
 };
 
 const Header = () => {
@@ -41,32 +53,49 @@ const Header = () => {
     };
   }, [menuOpen]);
 
-  // Al hacer clic se marca de inmediato y se ignora el observador mientras dura el scroll suave.
+  // Al hacer clic se marca de inmediato y no se recalcula hasta que termine el scroll suave.
   const pick = (id: string) => {
     setActive(id);
-    lockUntil.current = performance.now() + 1200;
+    lockUntil.current = performance.now() + 500;
   };
 
-  // Marca la sección que cruza una franja a ~40% de la altura de la pantalla.
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (!e.isIntersecting || performance.now() < lockUntil.current)
-            return;
-          const id = e.target.id;
-          setActive(NAV_OF[id] ?? (id || "main"));
-        }),
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-    if (isHome)
-      document.querySelectorAll("#main > *").forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [isHome]);
-
-  // Fuera del inicio no hay secciones: ninguna entrada queda marcada.
-  useEffect(() => {
-    setActive(isHome ? "main" : "");
+    // Fuera del inicio no hay secciones: ninguna entrada queda marcada.
+    if (!isHome) {
+      setActive("");
+      return;
+    }
+    let raf = 0;
+    let timer = 0;
+    const update = () => {
+      raf = 0;
+      const wait = lockUntil.current - performance.now();
+      clearTimeout(timer);
+      if (wait > 0) timer = window.setTimeout(update, wait);
+      else setActive(sectionAt());
+    };
+    const onScroll = () => {
+      // Mientras siga el scroll suave de un clic, se alarga la espera.
+      const now = performance.now();
+      if (lockUntil.current > now) lockUntil.current = Math.max(lockUntil.current, now + 180);
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    // Si la persona toma el control, manda su scroll.
+    const release = () => {
+      lockUntil.current = 0;
+    };
+    const user = ["wheel", "touchstart", "keydown"] as const;
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    user.forEach((e) => window.addEventListener(e, release, { passive: true }));
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      user.forEach((e) => window.removeEventListener(e, release));
+    };
   }, [isHome]);
 
   useEffect(() => {

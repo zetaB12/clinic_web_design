@@ -27,7 +27,7 @@ p.st-alert { padding-left: 0; }
 .st-option-zones { font-size: 14px; color: var(--taupe); }
 .st-option-link { justify-self: start; font-weight: 600; color: var(--espresso); text-decoration: underline; text-underline-offset: 3px; }
 .st-actions { display: flex; flex-direction: column; gap: 12px; }
-.studio .btn { min-height: 48px; padding: 10px 20px; }
+.studio .btn { min-height: 48px; padding: 10px 20px; border-radius: 8px; }
 .studio .btn.outline { background: transparent; border-color: var(--taupe); color: var(--taupe); }
 .studio .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 

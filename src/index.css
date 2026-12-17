@@ -266,7 +266,7 @@ section[id] {
   justify-content: center;
   gap: 8px;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 999px; /* Regla: lo que se pulsa es píldora; fotos y tarjetas, rectas. */
   font: inherit;
   font-weight: 600;
   font-size: 16px;
@@ -719,7 +719,7 @@ h2.title {
 details {
   background: var(--sec);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 0;
   padding: 16px 24px;
   margin-bottom: 8px;
   max-width: 680px;
